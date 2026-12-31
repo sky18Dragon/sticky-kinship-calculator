@@ -41,3 +41,28 @@ if(NODE AND EXISTS "${KINSHIP_TOOLS}/node_modules")
 else()
     message(WARNING "未安装 relationship.js，跳过与原库的比较")
 endif()
+
+file(GLOB UI_SOURCES CONFIGURE_DEPENDS "${APP_COMPONENTS}/ui/src/*.cpp")
+add_library(ui STATIC ${UI_SOURCES})
+target_include_directories(ui PUBLIC "${APP_COMPONENTS}/ui/include")
+target_link_libraries(ui PRIVATE kinship)
+
+file(GLOB APP_SOURCES CONFIGURE_DEPENDS "${APP_COMPONENTS}/app/src/*.cpp")
+add_library(app STATIC ${APP_SOURCES})
+target_include_directories(app PUBLIC "${APP_COMPONENTS}/app/include")
+target_link_libraries(app PUBLIC kinship ui)
+
+add_executable(calculator_test calculator_test.cpp)
+target_link_libraries(calculator_test PRIVATE app)
+add_test(NAME calculator COMMAND calculator_test)
+
+add_executable(ui_test ui_test.cpp)
+target_link_libraries(ui_test PRIVATE app)
+add_test(NAME ui COMMAND ui_test)
+
+add_executable(ui_render ui_render.cpp)
+target_link_libraries(ui_render PRIVATE app)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME font_coverage
+    COMMAND "${Python3_EXECUTABLE}" "${PROJECT_ROOT}/scripts/generate_fonts.py" --check)
