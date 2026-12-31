@@ -1,0 +1,39 @@
+{
+  "brief": {
+    "bom": [
+      {
+        "item": "reTerminal Sticky",
+        "quantity": 1,
+        "source": "https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html"
+      }
+    ],
+    "name": "Sticky Kinship Calculator",
+    "purpose": "在 reTerminal Sticky 上离线复刻小米计算器的称呼计算器：按键输入亲属关系链，显示应使用的称谓",
+    "scenarios": [
+      "输入 我的 爸爸 的 哥哥 的 儿子，显示应称呼对方什么",
+      "切换到对方视角，显示对方称呼我什么"
+    ],
+    "target_users": [
+      "春节走亲访友、分不清亲戚称呼的家庭用户"
+    ]
+  },
+  "cli": {
+    "contract": 4,
+    "version": "0.5.1"
+  },
+  "device": "reterminal-sticky",
+  "example": "epd_hello",
+  "interfaces": [
+    "display"
+  ],
+  "schema_version": 4,
+  "secrets": {},
+  "skills": [],
+  "target": "esp-idf/reterminal-sticky",
+  "toolchain": {
+    "name": "esp-idf",
+    "source": "devices/reterminal-sticky/targets/README.md",
+    "target": "esp32s3",
+    "version": "6.0.2"
+  }
+}
