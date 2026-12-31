@@ -60,8 +60,24 @@
 #define BSP_PIN_SD_PWR     10  /* card power, active high */
 #define BSP_PIN_SD_DET     11  /* low = inserted */
 
-/* ---- Charger ----
- * The reference board file drives this low at boot and logs it as "charger
- * enable"; the active level is not confirmed against factory_fw yet.
- * Treat as unverified until measured on hardware. */
+/* ---- Power latch ----
+ * Both must be driven high early in boot or the board drops its own supply.
+ * Source: OSHW-reTerminal-Sticky 7b47ebe,
+ * examples/esp-idf/dashboard/main/{pin_config.h,board/board.cpp}. */
+#define BSP_PIN_PWR_HOLD   45
+#define BSP_PIN_PWR_LOCK   46
+
+/* ---- Fuel gauge: BQ27220 on I2C1 ----
+ * StateOfCharge() is a little-endian 16-bit percentage.
+ * Source: same commit, examples/esp-idf/components/bq27220/include/bq27220.h. */
+#define BSP_I2C_ADDR_BQ27220        0x55
+#define BSP_BQ27220_STATE_OF_CHARGE 0x2C
+
+/* ---- Charger (BQ25616) ----
+ * EN_BAT_CHGn, active low: drive low to allow charging.
+ * Source: same pin_config.h and devices/sticky_charger.cpp. */
 #define BSP_PIN_CHARGER_EN 39
+
+/* ---- Buzzer (passive, driven by LEDC PWM) ----
+ * Source: same pin_config.h and devices/sticky_buzzer.cpp. */
+#define BSP_PIN_BUZZER     48
