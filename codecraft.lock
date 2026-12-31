@@ -155,7 +155,7 @@
   },
   "example": "epd_hello",
   "files": {
-    ".gitignore": "48dc02fc6e14bd18c30330be71947d626d99dbf2d2035e1f58c2963a4c793bdf",
+    ".gitignore": "cdfc9adf0314f0a5b45a3953cf8360e133c4dcc837e87a3ba16c55074d7158a9",
     "AGENTS.md": "893f15882015636334b96099ada9977c89ba211495dc62b242a88252e658aadd",
     "LICENSE": "0353a8ae950232a70f0379a4b8a10b661b2f3e3a598e9411332fc0d4f98947fa",
     "NOTICE": "edc1401d53b0851cc131a56e25aed2697c014a9609e0e616fdfd39780d4109a0",
@@ -190,7 +190,7 @@
     "devices/reterminal-sticky/targets/target.json": "ddf392ed41806ca3596c351a7fd2f8d16a0ceb419100f72ff096da20306ba878",
     "docs/development/application-workflow.md": "4d29cd892f2418cb79cc20973aa088d5a1b8d18abbd5d631568b677259f22b1e",
     "docs/development/esp-application-configuration.md": "5091700d536d3f2ae5067c65b481bc1cf2757a5a2cfaba4791536f40352b279f",
-    "docs/requirements-plan.md": "6028f3517650557f407e13c79525f8f712fc2a8f92af9f7ee6bced78f687f6c8",
+    "docs/requirements-plan.md": "7423d78cac2bab93b263aa969d871591a4b0204774e4fd9ad212cbb3420a3695",
     "platforms/esp-idf/AGENTS.md": "0812d9c329a059a8c0ada55c7ada8be6273a6cb74e4d9a50287ad412e94b92b0",
     "platforms/esp-idf/cmake/bsp.cmake": "c7ddbc204cb3cb0cf57632dbb0488d1bbf3adc0cc9d923b3f71a9ee8c3d9ca68",
     "platforms/esp-idf/components/codecraft_config/CMakeLists.txt": "b8724e28c624f06385fa187f880e519c6927ea57172199e52c4c3aa8ca9e467c",
@@ -381,7 +381,7 @@
     "version": "ESP-IDF v6.0.2"
   },
   "schema_version": 4,
-  "source_digest": "a85339d6f59da6ec5af315698e580244f41f6d42cd7f138d12343324eed22c75",
+  "source_digest": "3a238c38fa524d71ffa9a4867eea91e555eac436ac83ffd7800134af4d0c61d1",
   "target": "esp-idf/reterminal-sticky",
   "variant": null
 }
