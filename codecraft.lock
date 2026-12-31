@@ -155,7 +155,7 @@
   },
   "example": "epd_hello",
   "files": {
-    ".gitignore": "48dc02fc6e14bd18c30330be71947d626d99dbf2d2035e1f58c2963a4c793bdf",
+    ".gitignore": "cdfc9adf0314f0a5b45a3953cf8360e133c4dcc837e87a3ba16c55074d7158a9",
     "AGENTS.md": "893f15882015636334b96099ada9977c89ba211495dc62b242a88252e658aadd",
     "LICENSE": "0353a8ae950232a70f0379a4b8a10b661b2f3e3a598e9411332fc0d4f98947fa",
     "NOTICE": "edc1401d53b0851cc131a56e25aed2697c014a9609e0e616fdfd39780d4109a0",
@@ -190,6 +190,7 @@
     "devices/reterminal-sticky/targets/target.json": "ddf392ed41806ca3596c351a7fd2f8d16a0ceb419100f72ff096da20306ba878",
     "docs/development/application-workflow.md": "4d29cd892f2418cb79cc20973aa088d5a1b8d18abbd5d631568b677259f22b1e",
     "docs/development/esp-application-configuration.md": "5091700d536d3f2ae5067c65b481bc1cf2757a5a2cfaba4791536f40352b279f",
+    "docs/requirements-plan.md": "7423d78cac2bab93b263aa969d871591a4b0204774e4fd9ad212cbb3420a3695",
     "platforms/esp-idf/AGENTS.md": "0812d9c329a059a8c0ada55c7ada8be6273a6cb74e4d9a50287ad412e94b92b0",
     "platforms/esp-idf/cmake/bsp.cmake": "c7ddbc204cb3cb0cf57632dbb0488d1bbf3adc0cc9d923b3f71a9ee8c3d9ca68",
     "platforms/esp-idf/components/codecraft_config/CMakeLists.txt": "b8724e28c624f06385fa187f880e519c6927ea57172199e52c4c3aa8ca9e467c",
@@ -202,6 +203,7 @@
     "platforms/esp-idf/components/codecraft_config/src/protocol.h": "cd0c78d91345d4118ddabbc6c727e0dbddf1ffef097a16e6a9128ed4822aef56",
     "platforms/esp-idf/platform.json": "95894f9341e0bc91e1bf9fc3d8b510b156d4aeac4f621d2983f3eca0d2882645",
     "project.yaml": "acf214e45f9232c1c174b8451ab4a5861ff4b58a5091af32d809c7bd1fff1642",
+    "scripts/idf-env.sh": "43cb41887721dd6d92d1edeb0247b0d15b1346dc7cc1efe849d31036b020f6db",
     "skills/codecraft-development-build/SKILL.md": "06381aca2f5bc66ffec3021e0f491f6f4d52aebdc9fbbad14dd9c80ab7716d62",
     "skills/codecraft-development-debug/SKILL.md": "e104eae8b9bc3492d9ad0071f14efd9330f2bd3aa0591009f5c40ac4d0c6595c",
     "skills/codecraft-development-develop/SKILL.md": "153818e1b07f7549e422f5ba0993dea7a00542eb0ff89fafba1c0006e1b28abf",
@@ -379,7 +381,7 @@
     "version": "ESP-IDF v6.0.2"
   },
   "schema_version": 4,
-  "source_digest": "c9d3c4ceef9e348824feaf7b0d6dce4fca39fdd754f489072dc89c11d6cf2015",
+  "source_digest": "3a238c38fa524d71ffa9a4867eea91e555eac436ac83ffd7800134af4d0c61d1",
   "target": "esp-idf/reterminal-sticky",
   "variant": null
 }
