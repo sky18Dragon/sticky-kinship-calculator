@@ -435,8 +435,8 @@
     "devices/reterminal-sticky/targets/target.json": "ddf392ed41806ca3596c351a7fd2f8d16a0ceb419100f72ff096da20306ba878",
     "docs/development/application-workflow.md": "4d29cd892f2418cb79cc20973aa088d5a1b8d18abbd5d631568b677259f22b1e",
     "docs/development/esp-application-configuration.md": "5091700d536d3f2ae5067c65b481bc1cf2757a5a2cfaba4791536f40352b279f",
-    "docs/device-test.md": "da77c861c6e5a4bbe87ccf859d448629ce47f894b81ec03735537b3c040ffd10",
-    "docs/requirements-plan.md": "3c94c0062ba175028db10336ce343a330145094de447ea8b219c2b3a680a7c99",
+    "docs/device-test.md": "7fcf7d4591795490985517485371fbeaf9906c55dff571a4643208ed40ff02e2",
+    "docs/requirements-plan.md": "ac6075e1affd9655d3ad86ff572c4604892de896599a5eb0c822bd10895a7918",
     "platforms/esp-idf/AGENTS.md": "0812d9c329a059a8c0ada55c7ada8be6273a6cb74e4d9a50287ad412e94b92b0",
     "platforms/esp-idf/cmake/bsp.cmake": "c7ddbc204cb3cb0cf57632dbb0488d1bbf3adc0cc9d923b3f71a9ee8c3d9ca68",
     "platforms/esp-idf/components/codecraft_config/CMakeLists.txt": "b8724e28c624f06385fa187f880e519c6927ea57172199e52c4c3aa8ca9e467c",
@@ -643,7 +643,7 @@
     "version": "ESP-IDF v6.0.2"
   },
   "schema_version": 4,
-  "source_digest": "dd3eada246001afa213078813c90447ba46ddb435c288cc84186fd43175c518c",
+  "source_digest": "8b428f2516bb067a4c6a83374b6dbc09bc91c11541ba65d8bb84464c30c9043f",
   "target": "esp-idf/reterminal-sticky",
   "variant": null
 }
