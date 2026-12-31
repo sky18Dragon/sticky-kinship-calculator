@@ -342,7 +342,7 @@
     "AGENTS.md": "893f15882015636334b96099ada9977c89ba211495dc62b242a88252e658aadd",
     "LICENSE": "0353a8ae950232a70f0379a4b8a10b661b2f3e3a598e9411332fc0d4f98947fa",
     "NOTICE": "edc1401d53b0851cc131a56e25aed2697c014a9609e0e616fdfd39780d4109a0",
-    "README.md": "67869bf4ec091e3cfa10d28eb5118457f300d0e5ecf33409dddb27b8ee478f5e",
+    "README.md": "73fb8d39c013d3389d4235d49e161abeeb976fce07f4d3cc4afd3c9795c2b951",
     "devices/reterminal-sticky/AGENTS.md": "9e2ef8410360136b22ab2b699dcd1d1e291db3d29917d31e064a8c3ecbc97863",
     "devices/reterminal-sticky/reference/add-information-page.md": "04ff4491e5244c58788426079206ab1ed20db8d3870b07bb987238e48c4f0b84",
     "devices/reterminal-sticky/reference/button-touch-navigation.md": "11dbdceeed5d2ab73b0543aa5bf4ea9e55a1e564026dc28a41292eb3e30a17eb",
@@ -436,7 +436,8 @@
     "docs/development/application-workflow.md": "4d29cd892f2418cb79cc20973aa088d5a1b8d18abbd5d631568b677259f22b1e",
     "docs/development/esp-application-configuration.md": "5091700d536d3f2ae5067c65b481bc1cf2757a5a2cfaba4791536f40352b279f",
     "docs/device-test.md": "7fcf7d4591795490985517485371fbeaf9906c55dff571a4643208ed40ff02e2",
-    "docs/requirements-plan.md": "ac6075e1affd9655d3ad86ff572c4604892de896599a5eb0c822bd10895a7918",
+    "docs/images/screens.png": "b58e0402875f280365e09296edc936c010f79f32fcfc9cc15224a9193a2fd596",
+    "docs/requirements-plan.md": "498a80b100532c4f8705c226d9010a782018a041e06a6b8d6cf4abb42089c90b",
     "platforms/esp-idf/AGENTS.md": "0812d9c329a059a8c0ada55c7ada8be6273a6cb74e4d9a50287ad412e94b92b0",
     "platforms/esp-idf/cmake/bsp.cmake": "c7ddbc204cb3cb0cf57632dbb0488d1bbf3adc0cc9d923b3f71a9ee8c3d9ca68",
     "platforms/esp-idf/components/codecraft_config/CMakeLists.txt": "b8724e28c624f06385fa187f880e519c6927ea57172199e52c4c3aa8ca9e467c",
@@ -643,7 +644,7 @@
     "version": "ESP-IDF v6.0.2"
   },
   "schema_version": 4,
-  "source_digest": "8b428f2516bb067a4c6a83374b6dbc09bc91c11541ba65d8bb84464c30c9043f",
+  "source_digest": "044c6ec01a749c94b7948220c266f887832ac6212425a81a7d4eb5e9f5f551d8",
   "target": "esp-idf/reterminal-sticky",
   "variant": null
 }
