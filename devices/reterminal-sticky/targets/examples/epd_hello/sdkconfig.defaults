@@ -14,3 +14,18 @@ CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y
+
+# GPIO19/20 are wired to the PDM microphone on this board, so keep the
+# USB Serial/JTAG secondary console off. The console stays on UART0 (CH343P).
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# Same tick rate and GPIO ISR placement as Seeed's official firmware
+# (OSHW-reTerminal-Sticky 7b47ebe, examples/esp-idf/dashboard/sdkconfig.defaults).
+CONFIG_FREERTOS_HZ=1000
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+
+# The main task runs the app; page layout uses large locals.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# The embedded title table and fonts do not leave enough room in the default 1 MB app partition.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
