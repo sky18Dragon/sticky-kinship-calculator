@@ -2,7 +2,7 @@
 
 运行在 Seeed Studio reTerminal Sticky 上的离线称呼计算器：依次点按亲属关系，显示该怎么称呼对方，以及对方怎么称呼我。按键排布参考小米计算器的「亲戚称呼计算」。
 
-需求、设计与里程碑见 [docs/requirements-plan.md](docs/requirements-plan.md)。
+需求、设计与里程碑见 [docs/requirements-plan.md](docs/requirements-plan.md)，真机测试见 [docs/device-test.md](docs/device-test.md)。
 
 ## 使用
 
