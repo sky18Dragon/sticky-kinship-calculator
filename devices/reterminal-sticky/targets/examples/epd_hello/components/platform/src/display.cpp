@@ -1,6 +1,7 @@
 #include "platform/display.h"
 
 #include "bsp_pins.h"
+#include "driver/gpio.h"
 #include "driver/spi_master.h"
 #include "epaper_panel.h"
 #include "esp_check.h"
@@ -23,6 +24,10 @@ constexpr TickType_t kPowerOnDelay = pdMS_TO_TICKS(100);
 constexpr uint32_t kBusyTimeoutMs = 30000;
 constexpr uint16_t kResetLowMs = 20;
 constexpr uint16_t kResetHighMs = 10;
+
+constexpr int kDetectAttempts = 5;
+constexpr int kReadyPollCount = 20;
+constexpr TickType_t kReadyPollInterval = pdMS_TO_TICKS(10);
 
 // 全刷约 1.7 秒，会打断输入，因此只在残影积累较多时自动进行。
 constexpr unsigned kMaxConsecutiveFastRefreshes = 60;
@@ -64,7 +69,23 @@ esp_err_t add_spi_device(spi_device_handle_t &device)
     // 识别控制器型号时需要通过 MOSI 线回读，因此用三线半双工。
     config.flags = SPI_DEVICE_HALFDUPLEX | SPI_DEVICE_3WIRE;
     config.queue_size = 4;
-    return spi_bus_add_device(SPI2_HOST, &config, &device);
+    ESP_RETURN_ON_ERROR(spi_bus_add_device(SPI2_HOST, &config, &device), kTag, "add SPI device");
+
+    // SSD1677 不响应识别命令，回读时数据线悬空，会偶然读到 SSD2677 的 ID（0x07）。
+    // 下拉使悬空时固定读到 0。
+    return gpio_pulldown_en(static_cast<gpio_num_t>(BSP_PIN_EPD_MOSI));
+}
+
+// SSD2677 复位完成后 BUSY 为高；SSD1677 相反，空闲时一直为低。
+bool busy_goes_high()
+{
+    for (int i = 0; i < kReadyPollCount; ++i) {
+        if (gpio_get_level(static_cast<gpio_num_t>(BSP_PIN_EPD_BUSY)) == 1) {
+            return true;
+        }
+        vTaskDelay(kReadyPollInterval);
+    }
+    return false;
 }
 
 esp_err_t create_panel(spi_device_handle_t device)
@@ -85,11 +106,21 @@ esp_err_t create_panel(spi_device_handle_t device)
     config.enable_level = 1;
     config.enable_level_valid = true;
     config.mirror_x = true;
-    ESP_RETURN_ON_ERROR(seeed_epaper_new_panel(SEEED_EPAPER_PANEL_SSD1677, &config, &s_panel),
-                        kTag, "create panel");
 
     seeed_epaper_panel_model_t model;
-    ESP_RETURN_ON_ERROR(seeed_epaper_panel_get_model(s_panel, &model), kTag, "read panel model");
+    for (int attempt = 1;; ++attempt) {
+        ESP_RETURN_ON_ERROR(seeed_epaper_new_panel(SEEED_EPAPER_PANEL_SSD1677, &config, &s_panel),
+                            kTag, "create panel");
+        ESP_RETURN_ON_ERROR(seeed_epaper_panel_get_model(s_panel, &model), kTag,
+                            "read panel model");
+        if (model != SEEED_EPAPER_PANEL_SSD2677 || busy_goes_high() ||
+            attempt == kDetectAttempts) {
+            break;
+        }
+        // 误认会使用相反的 BUSY 极性，每次刷新都要等 30 秒才超时。
+        ESP_LOGW(kTag, "Panel misdetected as SSD2677, retrying");
+        ESP_RETURN_ON_ERROR(seeed_epaper_panel_del(s_panel), kTag, "delete panel");
+    }
     ESP_LOGI(kTag, "Panel controller: %s",
              model == SEEED_EPAPER_PANEL_SSD2677 ? "SSD2677" : "SSD1677");
     return ESP_OK;

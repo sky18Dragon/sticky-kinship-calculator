@@ -30,8 +30,9 @@ esp_timer_handle_t s_long_press_timer = nullptr;
 int64_t s_buttons_started_us = 0;
 GT911 s_touch;
 
-void post(const InputEvent &event)
+void post(InputEvent::Type type, Point point = {})
 {
+    const InputEvent event{type, point, esp_timer_get_time()};
     if (xQueueSend(s_queue, &event, 0) != pdTRUE) {
         ESP_LOGW(kTag, "Input queue full, event dropped");
     }
@@ -39,7 +40,7 @@ void post(const InputEvent &event)
 
 void on_long_press(void *)
 {
-    post({InputEvent::Type::kKeyOkLong, {}});
+    post(InputEvent::Type::kKeyOkLong);
 }
 
 void on_ok_button(bool pressed)
@@ -47,7 +48,7 @@ void on_ok_button(bool pressed)
     if (!pressed) {
         // 定时器仍在运行才是短按；已触发长按或忽略了按下时，停止会失败。
         if (esp_timer_stop(s_long_press_timer) == ESP_OK) {
-            post({InputEvent::Type::kKeyOk, {}});
+            post(InputEvent::Type::kKeyOk);
         }
     } else if (esp_timer_get_time() - s_buttons_started_us >= kStartupKeyGuardUs) {
         ESP_ERROR_CHECK_WITHOUT_ABORT(esp_timer_start_once(s_long_press_timer, kLongPressUs));
@@ -65,10 +66,10 @@ void on_button(bsp_button_id_t id, bool pressed, void *)
     }
     switch (id) {
     case BSP_BUTTON_UP:
-        post({InputEvent::Type::kKeyUp, {}});
+        post(InputEvent::Type::kKeyUp);
         break;
     case BSP_BUTTON_DOWN:
-        post({InputEvent::Type::kKeyDown, {}});
+        post(InputEvent::Type::kKeyDown);
         break;
     default:
         break;
@@ -84,7 +85,7 @@ void touch_task(void *)
         const int8_t count = s_touch.read_points(&point, 1);
         if (count > 0) {
             if (!touching) {
-                post({InputEvent::Type::kTap, touch_to_screen(point.x, point.y)});
+                post(InputEvent::Type::kTap, touch_to_screen(point.x, point.y));
             }
             touching = true;
         } else if (count != GT911::kNoUpdate) {
